@@ -1,0 +1,65 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-900 transition-colors duration-300 font-sans antialiased;
+  }
+  
+  body.dark {
+    @apply bg-slate-950 text-slate-100;
+  }
+}
+
+/* Glassmorphism utility classes */
+.glass-panel {
+  @apply backdrop-blur-md bg-white/70 border border-white/20 shadow-glass-light;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .glass-panel {
+  @apply bg-slate-900/60 border-slate-800/50 shadow-glass-dark;
+}
+
+.glass-card {
+  @apply backdrop-blur-md bg-white/60 border border-white/20 shadow-sm rounded-2xl hover:shadow-md transition-all duration-300;
+}
+
+.dark .glass-card {
+  @apply bg-slate-900/40 border-slate-800/40;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-300/60 rounded-full hover:bg-slate-400/80 transition-colors;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  @apply bg-slate-800/60 hover:bg-slate-700/80;
+}
+
+/* Pulse animation for pending tasks */
+@keyframes soft-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .85;
+    transform: scale(1.02);
+  }
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 2s infinite ease-in-out;
+}
